@@ -1,0 +1,94 @@
+{
+  "manifest": {
+    "id": "stripe-identity",
+    "type": "action",
+    "version": "1.0.0",
+    "casdoorVersion": ">=4.27.0",
+    "name": {
+      "en": "Stripe Identity"
+    },
+    "description": {
+      "en": "Verify a user's real identity with Stripe Identity: the user photographs a passport, ID card or driver's license and takes a selfie on Stripe's page, and Casdoor checks the document number and name against the user's profile."
+    },
+    "author": "casdoor",
+    "license": "Apache-2.0",
+    "logo": "logo.png",
+    "homepage": "https://stripe.com/identity",
+    "tags": [
+      "ID verification",
+      "KYC",
+      "Global"
+    ],
+    "categories": [
+      "Security"
+    ],
+    "permissions": {
+      "hosts": [
+        "api.stripe.com"
+      ]
+    }
+  },
+  "files": {
+    "action.json": {
+      "kind": "idv",
+      "abi": 1,
+      "module": "stripe-identity.wasm",
+      "sha256": "49e15f7d1473b44468b2c7d88cd2a82dd8cd3158ada93cf3af928eba18e41a82"
+    },
+    "guide.json": {
+      "checkedOn": "2026-12",
+      "title": "Stripe Identity for Casdoor ID Verification",
+      "headline": "Verify real identities with Stripe Identity",
+      "summary": "When a user clicks Verify on their profile, Casdoor sends them to Stripe's page to photograph a passport, ID card or driver's license and take a selfie. After they come back, Casdoor checks that Stripe verified the document and that its number and name match what the user entered, then marks the user as verified. Works for documents from more than 100 countries.",
+      "steps": [
+        {
+          "title": "Activate Stripe Identity",
+          "text": "In the Stripe Dashboard, open **Identity** and activate it for your account. You can try it first with your test mode keys, where no real document is needed."
+        },
+        {
+          "title": "Create a restricted key",
+          "text": "Under **Developers → API keys**, create a restricted key with **Write** on Identity verification sessions and **Read** on Identity verification reports, and allow it to access sensitive verification results so Casdoor can compare the document number. A secret key works too, but cannot read the document number, so only the name is compared."
+        },
+        {
+          "title": "Install Stripe Identity from the Marketplace",
+          "text": "On the **Marketplace** page of Casdoor, install Stripe Identity and enter the key as the client secret; the client ID is not used. Casdoor adds an ID Verification provider of type **Plugin** with the same name. If a user tries to verify before any ID verification provider exists, Casdoor installs it by itself and asks the administrators to fill in the key.",
+          "fields": [
+            {
+              "label": "Client secret",
+              "value": "rk_live_..."
+            }
+          ]
+        },
+        {
+          "title": "Verify a user",
+          "text": "Add the provider to an application's **Providers**. A user fills in the ID type, ID number and real name on their profile and clicks **Verify**; they return to the profile when Stripe is done."
+        }
+      ],
+      "tips": [
+        "Stripe charges for each verification session that is completed, whether it passes or not. Check Stripe Identity pricing for your country.",
+        "A name in another script, such as Chinese characters against the romanized name on a passport, cannot be compared, so the document number decides; with a key that cannot read the number, such a user cannot be verified and the administrators are told to change the key.",
+        "If Stripe is still processing the photos when the user returns, the profile says so; clicking Verify again later picks up the result without starting over."
+      ],
+      "faqs": [
+        {
+          "question": "Does Casdoor store the photos of the document?",
+          "answer": "No. The photos stay with Stripe; Casdoor only reads the verification result, the document number and the name."
+        },
+        {
+          "question": "Does Casdoor run code from the Marketplace for this?",
+          "answer": "Yes, a small WebAssembly module that runs inside Casdoor in a sandbox. It cannot read files or the database, and can only send requests to `api.stripe.com`."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Stripe Identity: verification sessions",
+          "href": "https://docs.stripe.com/identity/verification-sessions"
+        },
+        {
+          "label": "Stripe API: VerificationSession",
+          "href": "https://docs.stripe.com/api/identity/verification_sessions"
+        }
+      ]
+    }
+  }
+}

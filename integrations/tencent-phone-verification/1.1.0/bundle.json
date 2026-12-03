@@ -1,0 +1,88 @@
+{
+  "manifest": {
+    "id": "tencent-phone-verification",
+    "type": "action",
+    "version": "1.1.0",
+    "casdoorVersion": ">=4.27.0",
+    "region": "cn",
+    "name": {
+      "en": "腾讯云手机号三要素核验"
+    },
+    "description": {
+      "en": "用腾讯云人脸核身的手机号三要素核验（PhoneVerification）核对用户的手机号、姓名、身份证号在运营商登记的是否一致，用于 Casdoor 的实名认证。"
+    },
+    "author": "casdoor",
+    "license": "Apache-2.0",
+    "logo": "logo.png",
+    "homepage": "https://cloud.tencent.com/product/faceid",
+    "tags": [
+      "腾讯云",
+      "实名认证"
+    ],
+    "categories": [
+      "Security"
+    ],
+    "permissions": {
+      "hosts": [
+        "faceid.tencentcloudapi.com"
+      ]
+    }
+  },
+  "files": {
+    "action.json": {
+      "kind": "idv",
+      "abi": 1,
+      "module": "tencent-phone-verification.wasm",
+      "sha256": "9feff53ddb855d4208b06716228625a5c70f0f878b79d32b8d91ccf8cc9e1055"
+    },
+    "guide.json": {
+      "checkedOn": "2026-11",
+      "title": "腾讯云手机号三要素核验：Casdoor 实名认证接腾讯云人脸核身",
+      "headline": "用腾讯云手机号三要素核验做实名认证",
+      "summary": "用户在 Casdoor 里做实名认证时，插件调腾讯云 PhoneVerification 接口核对身份证号、姓名和手机号。一致才通过，不一致时把原因告诉用户。只支持中国居民身份证。",
+      "steps": [
+        {
+          "title": "开通人脸核身",
+          "text": "在腾讯云控制台开通 **人脸核身** 服务。核验接口按次计费，开通后确认账户已有资源包或已开通后付费。"
+        },
+        {
+          "title": "建 API 密钥",
+          "text": "在“访问管理 → 用户”里新建一个只用于 API 的子用户，只关联人脸核身（FaceID）的预设策略，再在“API 密钥”里给它建一对 **SecretId** 和 **SecretKey**。不要用主账号密钥。"
+        },
+        {
+          "title": "安装插件",
+          "text": "在 Casdoor 组织的“集成市场”里安装 **腾讯云手机号三要素核验**。核验出错时 Casdoor 也会自动装上它并提醒管理员填写密钥。"
+        },
+        {
+          "title": "填写密钥",
+          "text": "打开新建的 ID Verification 类身份源（类型 Plugin），按下表填写后保存。",
+          "fields": [
+            {
+              "label": "Client ID",
+              "value": "SecretId"
+            },
+            {
+              "label": "Client secret",
+              "value": "SecretKey"
+            }
+          ]
+        }
+      ],
+      "tips": [
+        "只支持中国居民身份证，用户的证件类型选了护照、驾照时直接提示不支持，不调接口。",
+        "腾讯云只对“一致”和“不一致”两种结果收费，号码、证件号、姓名不合法，没有记录，服务繁忙，超出每日次数，暂不支持的号段都不收费。",
+        "服务繁忙、超出每日次数、密钥无效这类接口调用失败会作为错误返回，用户可以稍后重试，不算核验不通过。"
+      ],
+      "sources": [
+        {
+          "label": "腾讯云人脸核身：手机号三要素核验（PhoneVerification）",
+          "href": "https://cloud.tencent.com/document/product/1007/39765"
+        },
+        {
+          "label": "腾讯云 API 3.0：签名方法 v3",
+          "href": "https://cloud.tencent.com/document/api/1007/31324"
+        }
+      ]
+    }
+  }
+}
