@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../schema/integration.schema.json",
+  "id": "stripe-identity",
+  "type": "action",
+  "version": "1.0.0",
+  "casdoorVersion": ">=4.27.0",
+  "name": {
+    "en": "Stripe Identity"
+  },
+  "description": {
+    "en": "Verify a user's real identity with Stripe Identity: the user photographs a passport, ID card or driver's license and takes a selfie on Stripe's page, and Casdoor checks the document number and name against the user's profile."
+  },
+  "author": "casdoor",
+  "license": "Apache-2.0",
+  "logo": "logo.png",
+  "homepage": "https://stripe.com/identity",
+  "tags": [
+    "ID verification",
+    "KYC",
+    "Global"
+  ],
+  "categories": [
+    "Security"
+  ],
+  "permissions": {
+    "hosts": [
+      "api.stripe.com"
+    ]
+  }
+}

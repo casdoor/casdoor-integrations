@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../schema/integration.schema.json",
+  "id": "tencent-idcard-verification",
+  "type": "action",
+  "version": "1.1.0",
+  "casdoorVersion": ">=4.27.0",
+  "region": "cn",
+  "name": {
+    "en": "腾讯云身份证二要素核验"
+  },
+  "description": {
+    "en": "用腾讯云人脸核身的身份证二要素核验（IdCardVerification）核对用户填写的身份证号和姓名是否一致，用于 Casdoor 的实名认证。"
+  },
+  "author": "casdoor",
+  "license": "Apache-2.0",
+  "logo": "logo.png",
+  "homepage": "https://cloud.tencent.com/product/faceid",
+  "tags": [
+    "腾讯云",
+    "实名认证"
+  ],
+  "categories": [
+    "Security"
+  ],
+  "permissions": {
+    "hosts": [
+      "faceid.tencentcloudapi.com"
+    ]
+  }
+}

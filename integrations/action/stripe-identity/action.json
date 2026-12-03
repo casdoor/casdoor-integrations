@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../schema/action/action.schema.json",
+  "kind": "idv",
+  "abi": 1,
+  "module": "stripe-identity.wasm"
+}

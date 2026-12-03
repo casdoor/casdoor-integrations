@@ -1,0 +1,50 @@
+{
+  "$schema": "../../../schema/guide.schema.json",
+  "checkedOn": "2026-11",
+  "title": "腾讯云身份证二要素核验：Casdoor 实名认证接腾讯云人脸核身",
+  "headline": "用腾讯云身份证二要素核验做实名认证",
+  "summary": "用户在 Casdoor 里做实名认证时，插件调腾讯云 IdCardVerification 接口核对身份证号、姓名。一致才通过，不一致时把原因告诉用户。只支持中国居民身份证。",
+  "steps": [
+    {
+      "title": "开通人脸核身",
+      "text": "在腾讯云控制台开通 **人脸核身** 服务。核验接口按次计费，开通后确认账户已有资源包或已开通后付费。"
+    },
+    {
+      "title": "建 API 密钥",
+      "text": "在“访问管理 → 用户”里新建一个只用于 API 的子用户，只关联人脸核身（FaceID）的预设策略，再在“API 密钥”里给它建一对 **SecretId** 和 **SecretKey**。不要用主账号密钥。"
+    },
+    {
+      "title": "安装插件",
+      "text": "在 Casdoor 组织的“集成市场”里安装 **腾讯云身份证二要素核验**。核验出错时 Casdoor 也会自动装上它并提醒管理员填写密钥。"
+    },
+    {
+      "title": "填写密钥",
+      "text": "打开新建的 ID Verification 类身份源（类型 Plugin），按下表填写后保存。",
+      "fields": [
+        {
+          "label": "Client ID",
+          "value": "SecretId"
+        },
+        {
+          "label": "Client secret",
+          "value": "SecretKey"
+        }
+      ]
+    }
+  ],
+  "tips": [
+    "只支持中国居民身份证，用户的证件类型选了护照、驾照时直接提示不支持，不调接口。",
+    "腾讯云只对“一致”和“不一致”两种结果收费，身份证号或姓名格式不对、证件库没有记录、服务升级、超出每日次数都不收费。",
+    "服务繁忙、超出每日次数、密钥无效这类接口调用失败会作为错误返回，用户可以稍后重试，不算核验不通过。"
+  ],
+  "sources": [
+    {
+      "label": "腾讯云人脸核身：身份证二要素核验（IdCardVerification）",
+      "href": "https://cloud.tencent.com/document/product/1007/33188"
+    },
+    {
+      "label": "腾讯云 API 3.0：签名方法 v3",
+      "href": "https://cloud.tencent.com/document/api/1007/31324"
+    }
+  ]
+}
