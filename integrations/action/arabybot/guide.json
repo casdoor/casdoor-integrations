@@ -1,0 +1,68 @@
+{
+  "$schema": "../../../schema/guide.schema.json",
+  "checkedOn": "2026-12",
+  "title": "WhatsApp Verification Codes for Casdoor with ArabyBot",
+  "headline": "Send verification codes on WhatsApp",
+  "summary": "Use your ArabyBot account to send the verification codes of Casdoor on WhatsApp instead of SMS: when users sign up, sign in with a code, reset a password or use their phone as a second factor. The message goes out from your own WhatsApp Business number, in a template Meta has approved, and Casdoor shows ArabyBot's reason if a message is refused.",
+  "steps": [
+    {
+      "title": "Get a send key",
+      "text": "In the ArabyBot dashboard, connect your WhatsApp Business number, open **Developer tools** and create a send key. It starts with `abk_` and is shown once."
+    },
+    {
+      "title": "Get a template for codes approved",
+      "text": "WhatsApp only delivers a code in an approved template. Create one of the category **Authentication** for your number, for example `login_code`: Meta writes its text, with the code and a button that copies it. A template of your own also works if the code is its only variable. Meta usually answers within minutes."
+    },
+    {
+      "title": "Install ArabyBot WhatsApp from the Marketplace",
+      "text": "On the **Marketplace** page of Casdoor, install ArabyBot WhatsApp, leave the client ID empty and enter the send key as the client secret. Casdoor adds an SMS provider of type **Plugin** with the same name."
+    },
+    {
+      "title": "Set the template and the sender",
+      "text": "On the provider's page, set **Template code** to the name of the template. If the template exists in several languages, add the one to send after a colon. **Sign Name** is the WhatsApp number to send from, with its country code; leave it empty to use the number of the key.",
+      "fields": [
+        {
+          "label": "Sign Name",
+          "value": "201001234567"
+        },
+        {
+          "label": "Template code",
+          "value": "login_code:ar"
+        }
+      ]
+    },
+    {
+      "title": "Send a test message",
+      "text": "Enter your own phone number next to **SMS Test** on the provider's page and send a test message, then add the provider to an application's **Providers** with the rules you need, such as sign-up, sign-in or MFA."
+    }
+  ],
+  "tips": [
+    "A phone number without WhatsApp cannot get the code. If many of your users have none, keep an SMS provider or email as the other way to get it.",
+    "Meta charges for each code at the authentication rate of the user's country, on your own WhatsApp account. ArabyBot's plan has to include Developer tools.",
+    "To send in a different language per country, install the action once per language under another name, and give each provider its own template code and country codes in the application."
+  ],
+  "faqs": [
+    {
+      "question": "Does Casdoor run code from the Marketplace for this?",
+      "answer": "Yes, a small WebAssembly module that runs inside Casdoor in a sandbox. It cannot read files or the database, and can only send requests to `app.arabybot.com`."
+    },
+    {
+      "question": "Who creates and checks the code?",
+      "answer": "Casdoor. ArabyBot only delivers the message, so the code works the same way as with Casdoor's SMS providers, with the same expiry and the same limits."
+    },
+    {
+      "question": "What does `TEMPLATE_NOT_FOUND` mean?",
+      "answer": "There is no template with that name, or not in that language, on the number that sends. Write the name exactly as it is in WhatsApp, and check the language after the colon."
+    }
+  ],
+  "sources": [
+    {
+      "label": "ArabyBot and Casdoor, step by step",
+      "href": "https://arabybot.com/integrations/casdoor?lang=en"
+    },
+    {
+      "label": "ArabyBot send API: templates",
+      "href": "https://arabybot.com/guides/api-send-whatsapp-template?lang=en"
+    }
+  ]
+}
