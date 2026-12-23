@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../schema/integration.schema.json",
+  "id": "arabybot",
+  "type": "action",
+  "version": "1.0.0",
+  "casdoorVersion": ">=4.27.0",
+  "name": {
+    "en": "ArabyBot WhatsApp"
+  },
+  "description": {
+    "en": "Send sign-up, sign-in and MFA verification codes on WhatsApp instead of SMS, through ArabyBot and the official WhatsApp Business API."
+  },
+  "author": "ArabyBot",
+  "license": "Apache-2.0",
+  "logo": "logo.png",
+  "homepage": "https://arabybot.com/",
+  "tags": [
+    "WhatsApp",
+    "Verification code",
+    "Arabic"
+  ],
+  "categories": [
+    "SMS"
+  ],
+  "permissions": {
+    "hosts": [
+      "app.arabybot.com"
+    ]
+  }
+}
